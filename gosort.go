@@ -4,7 +4,10 @@
 package main
 
 import (
+	"fmt"
 	"math"
+	"strconv"
+	"strings"
 	"sync"
 )
 
@@ -76,6 +79,7 @@ func MergeAll(chunks [][]int) []int {
 	}
 	return merged
 }
+
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
 func SortChunks(chunks [][]int, sortFn func([]int)) {
@@ -107,6 +111,20 @@ func ConcurrentSort(nums []int) []int {
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
-	return nil, nil
+	// Parse non-empty lines as integers and include 1-based line numbers on error.
+	lines := strings.Split(text, "\n")
+	var nums []int
+	for i, line := range lines {
+		lineNum := i + 1
+		trimmed := strings.TrimSpace(line)
+		if trimmed == "" {
+			continue
+		}
+		n, err := strconv.Atoi(trimmed)
+		if err != nil {
+			return nil, fmt.Errorf("line %d: %w", lineNum, err)
+		}
+		nums = append(nums, n)
+	}
+	return nums, nil
 }
