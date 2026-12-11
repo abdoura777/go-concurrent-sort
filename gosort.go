@@ -1,5 +1,5 @@
 // BARRY ABDOURAHAMANE 260ADB181
-// Resources used: Go course notes and standard library docs
+// Resources used: Tour of Go, Go standard library docs; AI (ChatGPT): prompt "explain lab instructions, Go course concepts, and check code snippets" Link: https://chatgpt.com/share/6b1bb6cf-859c-83eb-ba16-67e309a488c9
 
 package main
 
